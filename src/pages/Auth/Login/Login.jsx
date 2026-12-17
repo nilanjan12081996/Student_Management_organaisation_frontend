@@ -4,15 +4,14 @@ import { useDispatch, useSelector } from "react-redux";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
-import { HiOutlineOfficeBuilding } from "react-icons/hi";
 import { LoginImg, loginLogo } from "../../../assets/images/images";
-import { loginOrganisation } from "../../../Reducer/AuthSlice";
+import { loginOrganisation } from "../../../Reducer/CompanySlice";
 
 const Login = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const dispatch = useDispatch();
-  const { loadingLogin } = useSelector((state) => state?.auth || {});
+  const { loadingLogin } = useSelector((state) => state?.company || {});
 
   const [errorMessage, setErrorMessage] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -72,7 +71,7 @@ const Login = () => {
       {/* Left Form Section */}
       <div className="w-full lg:w-6/12 flex justify-center items-center px-6 py-8 sm:px-10">
         <div className="w-full max-w-md">
-          <div className="text-center mb-6">
+          <div className="text-center mb-10">
             <img
               src={loginLogo}
               alt="Organisation Panel Logo"
@@ -80,29 +79,12 @@ const Login = () => {
             />
           </div>
 
-          {/* Auth Switcher */}
-          <div className="grid grid-cols-2 rounded-xl bg-[#f3f2f7] p-1 mb-6">
-            <Link
-              to="/register"
-              className="text-center py-2 text-sm font-medium rounded-lg text-[#0B2C3F] hover:text-[#b90300] transition"
-            >
-              Register
-            </Link>
-            <span className="text-center py-2 text-sm font-semibold rounded-lg bg-white text-[#b90300] shadow-sm">
-              Log In
-            </span>
-          </div>
-
           <div className="mb-6">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#b90300] mb-1">
-              <HiOutlineOfficeBuilding className="text-base" />
-              <span>Organisation Portal</span>
-            </div>
             <h1 className="font-semibold text-[28px] sm:text-[34px] leading-tight text-[#0B2C3F]">
               Login to <span className="text-[#b90300]">ORGANISATION</span>
             </h1>
             <p className="text-sm text-[#8E8E8E] mt-1">
-              Sign in with your registered organisation credentials.
+              Sign in with your organisation credentials.
             </p>
           </div>
 
@@ -118,7 +100,7 @@ const Login = () => {
                 htmlFor="email"
                 className="text-sm text-[#263A43] font-medium pb-1.5 block"
               >
-                Organisation Email
+                Email
               </label>
               <input
                 type="email"
@@ -139,13 +121,13 @@ const Login = () => {
                 htmlFor="password"
                 className="text-sm text-[#263A43] font-medium pb-1.5 block"
               >
-                Password
+                Your Password
               </label>
               <div className="relative">
                 <input
                   type={showPassword ? "text" : "password"}
                   id="password"
-                  placeholder="Enter your password"
+                  placeholder="Password"
                   className="bg-white border border-[#dfdfdf] text-[#323232] text-sm rounded-lg focus:ring-1 focus:ring-[#b90300] focus:border-[#b90300] focus:outline-none block w-full py-3 pl-3.5 pr-10"
                   {...register("password", {
                     required: "Password is required",
@@ -182,7 +164,7 @@ const Login = () => {
                   className="rounded border-gray-300 text-[#b90300] focus:ring-[#b90300]"
                   {...register("rememberMe")}
                 />
-                <span>Remember me</span>
+                <span>Remember me!</span>
               </label>
 
               <Link
@@ -204,13 +186,13 @@ const Login = () => {
             </button>
           </form>
 
-          <p className="text-center text-sm text-[#615D5D] mt-6">
-            New organisation?{" "}
+          <p className="text-center text-sm text-[#615D5D] mt-8">
+            Don&apos;t have an account?{" "}
             <Link
               to="/register"
               className="text-[#b90300] font-semibold hover:text-[#0B2C3F]"
             >
-              Register Here
+              Register
             </Link>
           </p>
         </div>

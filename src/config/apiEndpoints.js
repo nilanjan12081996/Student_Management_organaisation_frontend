@@ -1,10 +1,11 @@
 /**
- * Central API endpoint paths for the Organisation Panel.
- * Update these paths and VITE_API_BASE_URL in .env once backend endpoints are ready.
+ * Central API endpoint paths for the Company (Organisation) Panel.
+ * Base URL comes from VITE_API_BASE_URL (http://localhost:8080/skyware/api).
  */
 export const API_ENDPOINTS = {
-  ORGANISATION_REGISTER: "/organisation/register",
-  ORGANISATION_LOGIN: "/organisation/login",
-  FORGOT_PASSWORD: "/organisation/forgot-password",
-  RESET_PASSWORD: "/organisation/reset-password",
+  COMPANY_REGISTER: "/company/register",
+  COMPANY_VERIFY_OTP: "/company/verify-otp",
+  ORGANISATION_LOGIN: "/organaisation/login",
+  FORGOT_PASSWORD: "/organaisation/forgot-password",
+  RESET_PASSWORD: "/organaisation/reset-password",
 };

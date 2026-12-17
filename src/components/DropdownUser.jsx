@@ -1,11 +1,19 @@
 import { useSelector } from "react-redux";
 
 const DropdownUser = () => {
-  const { user } = useSelector((state) => state?.auth || {});
+  const { company } = useSelector((state) => state?.company || {});
   const orgName =
-    user?.name || localStorage.getItem("organisation_name") || "Organisation";
+    company?.name ||
+    company?.companyName ||
+    company?.company_name ||
+    localStorage.getItem("organisation_name") ||
+    "Organisation";
   const orgEmail =
-    user?.email || localStorage.getItem("organisation_email") || "Organisation Panel";
+    company?.email ||
+    company?.companyEmail ||
+    company?.company_email ||
+    localStorage.getItem("organisation_email") ||
+    "Organisation Panel";
 
   return (
     <div className="relative">

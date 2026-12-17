@@ -1,7 +1,8 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || "",
+  baseURL:
+    import.meta.env.VITE_API_BASE_URL || "http://localhost:8080/skyware/api",
 });
 
 api.interceptors.request.use((req) => {
@@ -15,8 +16,10 @@ api.interceptors.request.use((req) => {
       const parsed = JSON.parse(stored);
       token =
         parsed?.token ||
+        parsed?.accessToken ||
         parsed?.access_token ||
         parsed?.jwt ||
+        parsed?.jwtToken ||
         (typeof parsed === "string" ? parsed : null);
     } catch {
       token = stored;

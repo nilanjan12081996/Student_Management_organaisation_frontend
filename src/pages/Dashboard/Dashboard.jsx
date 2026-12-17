@@ -2,9 +2,13 @@ import { useSelector } from "react-redux";
 import { HiOutlineOfficeBuilding } from "react-icons/hi";
 
 const Dashboard = () => {
-  const { user } = useSelector((state) => state?.auth || {});
+  const { company } = useSelector((state) => state?.company || {});
   const orgName =
-    user?.name || localStorage.getItem("organisation_name") || "Organisation";
+    company?.name ||
+    company?.companyName ||
+    company?.company_name ||
+    localStorage.getItem("organisation_name") ||
+    "Organisation";
 
   return (
     <div className="min-h-[calc(100vh-160px)]">

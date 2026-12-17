@@ -4,14 +4,13 @@ import { useForm } from "react-hook-form";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
-import { HiOutlineOfficeBuilding } from "react-icons/hi";
 import { LoginImg, loginLogo } from "../../../assets/images/images";
-import { registerOrganisation } from "../../../Reducer/AuthSlice";
+import { registerCompany } from "../../../Reducer/CompanySlice";
 
 const Register = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const { loadingRegister } = useSelector((state) => state?.auth || {});
+  const { loadingRegister } = useSelector((state) => state?.company || {});
 
   const [errorMessage, setErrorMessage] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -37,14 +36,14 @@ const Register = () => {
       password: data.password,
     };
 
-    const actionResult = await dispatch(registerOrganisation(payload));
+    const actionResult = await dispatch(registerCompany(payload));
 
-    if (registerOrganisation.fulfilled.match(actionResult)) {
+    if (registerCompany.fulfilled.match(actionResult)) {
       toast.success(
         actionResult.payload?.message ||
-          "Organisation registered successfully! Please log in."
+          "Organisation registered successfully! Please verify your OTP."
       );
-      navigate("/login", { state: { registeredEmail: payload.email } });
+      navigate("/verify-otp", { state: { email: payload.email } });
     } else {
       const err = actionResult.payload;
       const msg =
@@ -61,7 +60,7 @@ const Register = () => {
       {/* Left Form Section */}
       <div className="w-full lg:w-6/12 flex justify-center items-center px-6 py-8 sm:px-10">
         <div className="w-full max-w-md">
-          <div className="text-center mb-6">
+          <div className="text-center mb-8">
             <img
               src={loginLogo}
               alt="Organisation Panel Logo"
@@ -69,24 +68,7 @@ const Register = () => {
             />
           </div>
 
-          {/* Auth Switcher */}
-          <div className="grid grid-cols-2 rounded-xl bg-[#f3f2f7] p-1 mb-6">
-            <span className="text-center py-2 text-sm font-semibold rounded-lg bg-white text-[#b90300] shadow-sm">
-              Register
-            </span>
-            <Link
-              to="/login"
-              className="text-center py-2 text-sm font-medium rounded-lg text-[#0B2C3F] hover:text-[#b90300] transition"
-            >
-              Log In
-            </Link>
-          </div>
-
           <div className="mb-5">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#b90300] mb-1">
-              <HiOutlineOfficeBuilding className="text-base" />
-              <span>Organisation Portal</span>
-            </div>
             <h1 className="font-semibold text-[28px] sm:text-[32px] leading-tight text-[#0B2C3F]">
               Register your{" "}
               <span className="text-[#b90300]">ORGANISATION</span>
@@ -295,7 +277,7 @@ const Register = () => {
           </form>
 
           <p className="text-center text-sm text-[#615D5D] mt-6">
-            Already registered?{" "}
+            Already have an account?{" "}
             <Link
               to="/login"
               className="text-[#b90300] font-semibold hover:text-[#0B2C3F]"

@@ -4,7 +4,7 @@ import { useDispatch } from "react-redux";
 import { AiOutlineLogout } from "react-icons/ai";
 import { RxDashboard } from "react-icons/rx";
 import { logo } from "../../assets/images/images";
-import { logout } from "../../Reducer/AuthSlice";
+import { logoutCompany } from "../../Reducer/CompanySlice";
 
 const SIDEBAR_MENU_ITEMS = [
   {
@@ -22,7 +22,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
   const sidebar = useRef(null);
 
   const handleLogout = () => {
-    dispatch(logout());
+    dispatch(logoutCompany());
     sessionStorage.clear();
     navigate("/login");
   };
