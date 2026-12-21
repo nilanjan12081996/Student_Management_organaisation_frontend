@@ -29,6 +29,7 @@ api.interceptors.request.use((req) => {
   req.headers["Content-Type"] = "application/json";
   if (token) {
     req.headers.Authorization = `Bearer ${token}`;
+    req.headers["token"] = token;
   }
   req.headers["Domain"] = window.location.origin;
 

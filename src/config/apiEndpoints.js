@@ -6,6 +6,8 @@ export const API_ENDPOINTS = {
   COMPANY_REGISTER: "/company/register",
   COMPANY_VERIFY_OTP: "/company/verify-otp",
   ORGANISATION_LOGIN: "/organaisation/login",
+  ORGANISATION_SIDEBAR_LIST: "/organaisation/sidebar/list",
+  COMPANY_TEACHERS_LIST: "/teacher/company/teachers",
   FORGOT_PASSWORD: "/organaisation/forgot-password",
   RESET_PASSWORD: "/organaisation/reset-password",
 };

@@ -2,6 +2,7 @@ import { Navigate } from "react-router-dom";
 import OutsideLayout from "../ui/layout/OutsideLayout";
 import InsideLayout from "../ui/layout/InsideLayout";
 import Dashboard from "../pages/Dashboard/Dashboard";
+import Teachers from "../pages/Teachers/Teachers";
 import Register from "../pages/Auth/Register/Register";
 import VerifyOtp from "../pages/Auth/VerifyOtp/VerifyOtp";
 import Login from "../pages/Auth/Login/Login";
@@ -25,6 +26,11 @@ const allRoutes = [
     path: "/dashboard",
     element: <InsideLayout />,
     children: [{ index: true, element: <Dashboard /> }],
+  },
+  {
+    path: "/teachers",
+    element: <InsideLayout />,
+    children: [{ index: true, element: <Teachers /> }],
   },
   {
     path: "*",

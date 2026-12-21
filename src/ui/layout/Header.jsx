@@ -1,8 +1,19 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { IoMdArrowBack, IoMdArrowForward } from "react-icons/io";
 import DropdownUser from "../../components/DropdownUser";
 
+const getPageTitle = (pathname) => {
+  const segment = pathname.split("/").filter(Boolean)[0] || "dashboard";
+  return segment
+    .split("-")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+};
+
 function Header({ sidebarOpen, setSidebarOpen }) {
+  const { pathname } = useLocation();
+  const title = getPageTitle(pathname);
+
   return (
     <header className="sticky top-0 z-10 flex ml-0 rounded-lg mb-6">
       <div className="relative flex flex-grow items-center justify-between px-6 py-3 bg-white/80 backdrop-blur-sm rounded-2xl shadow-sm">
@@ -26,7 +37,7 @@ function Header({ sidebarOpen, setSidebarOpen }) {
 
           <Link className="block flex-shrink-0" to="/dashboard">
             <p className="text-black text-[24px] sm:text-[28px] font-medium leading-tight">
-              Dashboard
+              {title}
             </p>
             <span className="text-xs sm:text-sm text-[#323232]">
               Welcome to{" "}
